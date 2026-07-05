@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sportna-dashboard
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DASHBOARD_PIN
+        sync: false
+      - key: SPORTNA_DATA_DIR
+        value: /var/data
+    disk:
+      name: sportna-data
+      mountPath: /var/data
+      sizeGB: 1
